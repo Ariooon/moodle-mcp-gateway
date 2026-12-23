@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "moodle": {
+      "command": "node",
+      "args": ["C:\\Users\\you\\Projects\\moodle-mcp-gateway\\dist\\index.js"],
+      "env": {
+        "MCP_TRANSPORT": "stdio",
+        "MOODLE_MCP_URL": "https://lms.example.com/webservice/mcp/server.php",
+        "MOODLE_TOKEN": "<moodle token>"
+      }
+    }
+  }
+}

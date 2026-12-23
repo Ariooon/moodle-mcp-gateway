@@ -56,14 +56,20 @@ after(() => {
   moodle?.close();
 });
 
-test('classification heuristic', () => {
+test('classification: Moodle declared types, then heuristic', () => {
+  // Declared by Moodle in db/services.php
   assert.equal(classify('core_course_get_contents').access, 'read');
+  assert.match(classify('core_course_get_contents').reason, /declared/);
   assert.equal(classify('gradereport_user_get_grade_items').access, 'read');
   assert.equal(classify('core_course_create_courses').access, 'write');
   assert.equal(classify('enrol_manual_enrol_users').access, 'write');
   assert.equal(classify('mod_assign_view_grading_table').access, 'write');
-  assert.equal(classify('core_something_frobnicate').access, 'write');
-  assert.equal(classify('mod_forum_can_add_discussion').access, 'read');
+  // Not in Moodle core: heuristic
+  assert.equal(classify('local_foo_get_things').access, 'read');
+  assert.match(classify('local_foo_get_things').reason, /guessed/);
+  assert.equal(classify('local_foo_get_or_create_thing').access, 'write');
+  assert.equal(classify('local_foo_enrol_people').access, 'write');
+  assert.equal(classify('local_foo_frobnicate').access, 'write');
 });
 
 test('rejects a wrong gateway key', async () => {
