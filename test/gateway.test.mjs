@@ -143,3 +143,11 @@ test('Moodle errors come back as tool errors with details', async () => {
   assert.match(textOf(unknown), /Did you mean/);
   await client.close();
 });
+
+test('credentials in results are redacted', async () => {
+  const client = await connect();
+  const r = await client.callTool({ name: 'moodle_read', arguments: { name: 'core_webservice_get_site_info' } });
+  assert.doesNotMatch(textOf(r), /SECRETKEY123/);
+  assert.match(textOf(r), /"userprivateaccesskey": "\[redacted\]"/);
+  await client.close();
+});

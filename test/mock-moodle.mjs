@@ -72,6 +72,10 @@ export function startMockMoodle(port = 0) {
           const result = args.courses.map((c, i) => ({ id: 10 + i, shortname: c.shortname }));
           return send({ jsonrpc: '2.0', id: msg.id, result: { content: [{ type: 'text', text: JSON.stringify({ result }) }], structuredContent: { result } } });
         }
+        if (name === 'core_webservice_get_site_info') {
+          const result = { sitename: 'Test', userid: 5, userprivateaccesskey: 'SECRETKEY123', functions: [] };
+          return send({ jsonrpc: '2.0', id: msg.id, result: { content: [{ type: 'text', text: JSON.stringify({ result }) }], structuredContent: { result } } });
+        }
         return send({ jsonrpc: '2.0', id: msg.id, result: { content: [{ type: 'text', text: '{"result":null}' }], structuredContent: { result: null } } });
       }
       send({ jsonrpc: '2.0', id: msg.id, error: { code: -32601, message: 'Method not found' } });

@@ -22,6 +22,7 @@ Moodle content is written by users: forum posts, assignment submissions, course 
 
 - Compares the client key in constant time, and answers `401` before any MCP processing on a wrong key.
 - Never logs tokens, keys or call arguments.
+- Redacts credential fields in Moodle's results before they reach the model (`userprivateaccesskey`, `privatetoken`, `token`, `wstoken`, `password`, `sitesecret`). For example, `core_webservice_get_site_info` returns the user's private access key for calendar and RSS feed URLs.
 - Refuses write-classified functions on `moodle_read` before contacting Moodle.
 - Runs as the unprivileged `node` user in the Docker image.
 

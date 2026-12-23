@@ -17,8 +17,27 @@ type ToolResult = {
   isError?: boolean;
 };
 
+/**
+ * Fields Moodle returns that are credentials, not data the agent needs:
+ * e.g. core_webservice_get_site_info returns the user's private access key
+ * (used for calendar/RSS feed URLs). They are replaced before reaching the model.
+ */
+const SECRET_FIELDS = new Set(['userprivateaccesskey', 'privatetoken', 'token', 'wstoken', 'password', 'sitesecret']);
+
+function redact(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(redact);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) =>
+        SECRET_FIELDS.has(k.toLowerCase()) && typeof v === 'string' && v !== '' ? [k, '[redacted]'] : [k, redact(v)],
+      ),
+    );
+  }
+  return value;
+}
+
 function text(value: unknown, maxChars: number): ToolResult {
-  let out = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+  let out = typeof value === 'string' ? value : JSON.stringify(redact(value), null, 2);
   if (out.length > maxChars) {
     out =
       out.slice(0, maxChars) +
