@@ -1,0 +1,25 @@
+# /etc/systemd/system/moodle-mcp-gateway.service
+[Unit]
+Description=moodle-mcp-gateway (MCP server for Moodle)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=moodle-mcp
+Group=moodle-mcp
+WorkingDirectory=/opt/moodle-mcp-gateway
+EnvironmentFile=/etc/moodle-mcp-gateway/env
+ExecStart=/usr/bin/node /opt/moodle-mcp-gateway/dist/index.js
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/moodle-mcp-gateway /etc/moodle-mcp-gateway
+
+[Install]
+WantedBy=multi-user.target

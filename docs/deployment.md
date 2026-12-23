@@ -57,6 +57,8 @@ The endpoint is `http://127.0.0.1:3000/mcp`. `HOST=127.0.0.1` keeps it reachable
 
 ## Remote mode (HTTP)
 
+For a complete step-by-step guide (secrets, systemd or Docker, reverse proxy, client setup, key rotation), see **[Remote usage](remote.md)**. Summary below.
+
 ### Secrets
 
 | Secret | What it is | Who holds it |

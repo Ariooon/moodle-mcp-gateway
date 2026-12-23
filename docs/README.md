@@ -4,6 +4,7 @@
 | --- | --- |
 | [Architecture](architecture.md) | You want to know how the gateway works and why it exists |
 | [Moodle setup](moodle-setup.md) | You are preparing Moodle: plugin, user, role, service, token |
+| [Remote usage](remote.md) | You want one shared gateway on a server, step by step |
 | [Deployment](deployment.md) | You are running the gateway (Docker, Compose behind nginx, Node, stdio) |
 | [Configuration](configuration.md) | You need the full list of settings |
 | [Connecting clients](clients.md) | You are connecting Claude Code, Claude Desktop or another MCP client |

@@ -51,7 +51,16 @@ Read/write comes from the type **Moodle itself declares** for each function ([de
    }
    ```
 
-Claude Code, remote mode and other clients: see [Connecting clients](docs/clients.md) and [Deployment](docs/deployment.md).
+Claude Code and other clients: [Connecting clients](docs/clients.md).
+
+## Quick start (remote, shared server)
+
+Run the gateway once on a server (systemd or Docker), publish it at `/mcp` behind your reverse proxy, and connect clients with a gateway API key; the Moodle token never leaves the server. Step by step: [Remote usage](docs/remote.md).
+
+```bash
+claude mcp add --transport http moodle --scope user https://lms.example.com/mcp \
+  --header "Authorization: Bearer <gateway key>"
+```
 
 ## Documentation
 
@@ -59,6 +68,7 @@ Claude Code, remote mode and other clients: see [Connecting clients](docs/client
 | --- | --- |
 | [Architecture](docs/architecture.md) | How it works and why |
 | [Moodle setup](docs/moodle-setup.md) | Plugin, user, role, service, token |
+| [Remote usage](docs/remote.md) | One shared gateway on a server, step by step |
 | [Deployment](docs/deployment.md) | Local (stdio), local HTTP, remote Node, Docker, Compose behind nginx |
 | [Configuration](docs/configuration.md) | All settings |
 | [Connecting clients](docs/clients.md) | Claude Desktop, Claude Code, others |
