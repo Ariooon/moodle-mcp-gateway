@@ -1,0 +1,30 @@
+# Add this service to the compose.yml of a Docker Moodle stack.
+# Assumes: an nginx service in front of Moodle on a network called "edge",
+# and MOODLE_SCHEME / MOODLE_HOSTNAME in .env (MOODLE_HOSTNAME = the host in $CFG->wwwroot).
+
+services:
+  mcp-gateway:
+    # Build straight from the Git repository at a pinned tag
+    build: https://github.com/OWNER/moodle-mcp-gateway.git#v0.1.0
+    image: moodle-mcp-gateway:0.1.0
+    restart: unless-stopped
+    environment:
+      # Call Moodle through nginx with its real hostname, so wwwroot checks pass
+      MOODLE_MCP_URL: ${MOODLE_SCHEME:-https}://${MOODLE_HOSTNAME}/webservice/mcp/server.php
+      MOODLE_TOKEN_FILE: /run/secrets/moodle_mcp_token
+      GATEWAY_API_KEY_FILE: /run/secrets/mcp_gateway_key
+      ALLOWED_HOSTS: ${MOODLE_HOSTNAME}
+    secrets: [moodle_mcp_token, mcp_gateway_key]
+    networks: [edge]
+    depends_on: [nginx]
+
+  # In the existing nginx service, give it the Moodle hostname as an alias on "edge",
+  # so the gateway reaches Moodle at the same URL as browsers do:
+  nginx:
+    networks:
+      edge:
+        aliases: ["${MOODLE_HOSTNAME}"]
+
+secrets:
+  moodle_mcp_token: { file: ./secrets/moodle_mcp_token.txt }
+  mcp_gateway_key:  { file: ./secrets/mcp_gateway_key.txt }
